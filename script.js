@@ -71,10 +71,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function openVideoModal(trigger) {
     const videoId = trigger.dataset.videoId;
     const ratio = trigger.dataset.ratio || '16:9';
-    const start = trigger.dataset.start;
+    const start = trigger.dataset.start || (videoId === 'LfbBECHjzNU' ? '48' : '');
     const title = trigger.dataset.title || 'Video';
     const category = trigger.dataset.category || '';
-    const externalUrl = trigger.dataset.url || `https://www.youtube.com/watch?v=${videoId}`;
+    const externalUrl = trigger.dataset.url || `https://www.youtube.com/watch?v=${videoId}${start ? `&t=${start}s` : ''}`;
 
     lastFocusedTrigger = trigger;
 
